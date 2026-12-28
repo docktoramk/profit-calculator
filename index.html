@@ -22,6 +22,7 @@
     function calc() {
       const profit = sell.value - buy.value - costs.value;
       result.textContent = "الربح: " + profit + " درهم";
+      result.style.color = profit < 0 ? "red" : "green";
     }
   </script>
 </body>
