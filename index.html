@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة الربح</title>
+<style>
+  body { font-family: sans-serif; background: #f2f4f7; padding: 16px; }
+  h1 { color: green; text-align: center; }
+  input, button { width: 100%; box-sizing: border-box; padding: 12px; font-size: 18px; margin-top: 6px; }
+  button { background: green; color: white; border: 0; border-radius: 8px; }
+  #result { white-space: pre-line; text-align: center; font-size: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>حاسبة الربح</h1>
+<p>ثمن شرا القطعة <input id="buy" type="number"></p>
+<p>ثمن البيع <input id="sell" type="number"></p>
+<p>التوصيل لكل طلبية <input id="ship" type="number"></p>
+<p>الإشهار لكل طلبية <input id="ads" type="number"></p>
+<p>عدد الطلبيات (قطعة فكل طلبية) <input id="orders" type="number" value="10"></p>
+<p>نسبة الطلبيات اللي كتوصل % <input id="rate" type="number" value="70"></p>
+<p>مصاريف الطلبية الراجعة <input id="back" type="number" value="0"></p>
+<button onclick="calc()">حسب</button>
+<p id="result"></p>
+<button onclick="share()">صيفط فالواتساب</button>
+<script>
+  const ids = ["buy", "sell", "ship", "ads", "orders", "rate", "back"];
+  const el = id => document.getElementById(id);
+  const v = id => Number(el(id).value);
+
+  ids.forEach(id => el(id).value = localStorage.getItem(id) || el(id).value);
+
+  function calc() {
+    ids.forEach(id => localStorage.setItem(id, el(id).value));
+    const done = v("orders") * v("rate") / 100;
+    const costs = (v("orders") - done) * v("back") + v("orders") * v("ads");
+    const profit = done * (v("sell") - v("buy") - v("ship")) - costs;
+    const sales = done * v("sell");
+    let text = "الربح: " + profit.toFixed(0) + " درهم";
+    if (sales > 0) {
+      text += "\nنسبة الربح: " + (profit / sales * 100).toFixed(0) + "%";
+      text += "\nأقل ثمن بيع: " + Math.ceil(v("buy") + v("ship") + costs / done) + " درهم";
+    }
+    el("result").textContent = text;
+    el("result").style.color = profit < 0 ? "red" : "green";
+  }
+
+  function share() {
+    calc();
+    open("https://wa.me/?text=" + encodeURIComponent(el("result").textContent));
+  }
+</script>
+</body>
+</html>
