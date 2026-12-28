@@ -16,11 +16,12 @@
   <p>ثمن الشرا: <input id="buy" type="number"></p>
   <p>التوصيل والإشهار: <input id="costs" type="number"></p>
   <p>ثمن البيع: <input id="sell" type="number"></p>
+  <p>عدد القطع: <input id="qty" type="number" value="1"></p>
   <button onclick="calc()">حسب الربح</button>
   <h2 id="result"></h2>
   <script>
     function calc() {
-      const profit = sell.value - buy.value - costs.value;
+      const profit = (sell.value - buy.value - costs.value) * qty.value;
       result.textContent = "الربح: " + profit + " درهم";
       result.style.color = profit < 0 ? "red" : "green";
     }
