@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برومت المنتجات</title>
+<style>
+body{background:#070b17;color:#00e5ff;font-family:monospace;padding:16px}
+input,textarea,button,a{display:block;width:100%;box-sizing:border-box;padding:12px;margin:10px 0;font-size:17px;border-radius:10px}
+a{color:#00e5ff;text-align:center}
+</style>
+<h2>🤖 برومت المنتجات</h2>
+<input id="name" placeholder="سمية المنتج">
+<input id="price" placeholder="الثمن بالدرهم">
+<input id="info" placeholder="المميزات">
+<button onclick="make()">وجد البرومت وانسخو</button>
+<textarea id="out" rows="9"></textarea>
+<a href="https://claude.ai/new">حلّ Claude</a>
+<script>
+const el = id => document.getElementById(id);
+function make() {
+  el("out").value = "أنت خبير فالتسويق فالمغرب. كتب إعلان بالدارجة لمنتج: " + el("name").value +
+    "، الثمن: " + el("price").value + " درهم، المميزات: " + el("info").value +
+    ". عطيني عنوان جذاب، وصف قصير، 3 فوائد، ودعوة للطلب بالدفع عند الاستلام. ما تزيد حتى معلومة من عندك.";
+  navigator.clipboard.writeText(el("out").value);
+}
+</script>
+</html>
